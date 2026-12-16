@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2557eb">
+  <meta name="description" content="Cure & Care student portal for courses, notices, and certificates.">
+  <title>Cure & Care | Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=3">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Cure and Care student portal home">
+      <img class="brand-logo" src="/static/logo.png" alt="">
+      <span>CURE & CARE<small>STUDENT PORTAL</small></span>
+    </a>
+    <nav class="desktop-nav" id="desktop-nav" aria-label="Main navigation">
+      <a href="#portal">My portal</a>
+      <a href="#programs">Courses</a>
+      <a href="#notices">Notices</a>
+    </nav>
+    <div class="top-actions" id="top-actions">
+      <button class="btn btn-quiet" data-action="login">Log in</button>
+      <button class="btn btn-primary" data-action="register">Create account</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <div id="landing-content">
+      <section class="welcome section-wrap" id="portal">
+        <div class="welcome-copy">
+          <div class="eyebrow">CURE & CARE · PHYSIOTHERAPY ACADEMY</div>
+          <h1>Your student portal</h1>
+          <p>Access your learning, certificates, and important updates in one place.</p>
+          <div class="welcome-actions">
+            <button class="btn btn-primary btn-large" data-action="login">Log in to your portal</button>
+            <a class="text-link" href="#programs">Browse courses <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="welcome-card">
+          <span class="welcome-icon" aria-hidden="true">✓</span>
+          <div>
+            <b>Everything you need for your studies</b>
+            <p>Courses · Notices · Certificates</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-wrap content-section" id="programs">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">LEARNING</div>
+            <h2>Available courses</h2>
+          </div>
+          <p>Explore a course to see the details and enrollment options.</p>
+        </div>
+        <div class="course-grid" id="course-grid"><div class="loading-card">Loading courses…</div></div>
+      </section>
+
+      <section class="notice-section" id="notices">
+        <div class="section-wrap notice-inner">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">UPDATES</div>
+              <h2>Notice board</h2>
+            </div>
+            <p>Important information from the academy.</p>
+          </div>
+          <div class="public-notices" id="public-notices"><p>Notices will appear here.</p></div>
+        </div>
+      </section>
+    </div>
+    <section id="portal-content" class="portal-content" hidden></section>
+  </main>
+
+  <footer id="page-footer">
+    <a class="brand footer-brand" href="#home">
+      <img class="brand-logo" src="/static/logo.png" alt="">
+      <span>CURE & CARE<small>STUDENT PORTAL</small></span>
+    </a>
+    <span>© <span id="year"></span> Cure & Care Physiotherapy Academy</span>
+  </footer>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close aria-label="Close dialog">×</button>
+      <div class="eyebrow">CURE & CARE STUDENT PORTAL</div>
+      <h2 id="modal-title">Welcome back.</h2>
+      <p class="modal-intro" id="modal-intro">Sign in to continue.</p>
+      <div id="modal-message" class="message" aria-live="polite"></div>
+      <form id="auth-form">
+        <div id="register-fields" hidden>
+          <label>Full name<input name="full_name" autocomplete="name" minlength="2"></label>
+          <label>Phone number<input name="phone" autocomplete="tel"></label>
+        </div>
+        <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" minlength="10" required></label>
+        <button class="btn btn-primary modal-submit" id="auth-submit">Log in</button>
+      </form>
+      <p class="modal-switch" id="modal-switch"></p>
+    </section>
+  </div>
+  <div class="modal-backdrop notice-modal-backdrop" id="notice-modal" hidden>
+    <article class="notice-modal-card" role="dialog" aria-modal="true" aria-labelledby="notice-modal-title" aria-describedby="notice-modal-body">
+      <button class="modal-close" id="notice-modal-close" data-notice-close aria-label="Close notice">×</button>
+      <header class="notice-document-head">
+        <img src="/static/logo.png" alt="">
+        <div><b>CURE & CARE</b><small>PHYSIOTHERAPY ACADEMY</small></div>
+      </header>
+      <div class="notice-document-meta"><span>OFFICIAL NOTICE</span><time id="notice-modal-date"></time></div>
+      <h2 id="notice-modal-title"></h2>
+      <div class="notice-document-body" id="notice-modal-body"></div>
+      <footer class="notice-document-signoff"><span>Issued by</span><b>Cure & Care Physiotherapy Academy</b></footer>
+    </article>
+  </div>
+  <div class="loader-overlay" id="loader" hidden role="status" aria-live="polite">
+    <div class="loader-card"><span class="loader-spinner" aria-hidden="true"></span><span>Loading, please wait…</span></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js?v=5" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg[binary]
+python-multipart
+email-validator
+python-jose
+pwdlib
+python-dotenv
+cloudinary
